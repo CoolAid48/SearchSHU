@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SearchSHU</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-view="home">
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m15.6 15.6 6 6"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M3 4q5-1 9 2 4-3 9-2v16q-5-1-9 1-4-2-9-1zM12 6v15"/></symbol>
+    <symbol id="mark" viewBox="0 0 24 24"><path d="M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  </svg>
+  <header>
+    <nav>
+      <a class="brand" href="/" aria-label="SearchSHU home">
+        <img src="/favicon.svg" alt="" width="35" height="35">
+        Search<b>SHU</b>
+      </a>
+      <a id="catalog" href="?view=catalog"><svg><use href="#book"/></svg>Catalog</a>
+      <a id="saved" href="?view=saved"><svg><use href="#mark"/></svg>Saved <span id="savedCount">0</span></a>
+      <a id="official" href="https://www.shu.edu/registrar/" target="_blank" rel="noopener">Registrar<svg><use href="#external"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <div id="hero">
+      <div id="intro">
+        <div class="eyebrow">SETON HALL UNIVERSITY · DEMO</div>
+        <h1>
+          <span>Find your next</span>
+          <em class="rotating-word">
+            <span>class.</span>
+            <span aria-hidden="true">professor.</span>
+            <span aria-hidden="true">elective.</span>
+            <span aria-hidden="true">section.</span>
+            <span aria-hidden="true">schedule.</span>
+            <span aria-hidden="true">course.</span>
+            <span aria-hidden="true">semester.</span>
+          </em>
+        </h1>
+      </div>
+      <form id="lookup" role="search">
+        <div class="term">
+          <button id="term" type="button" aria-expanded="false" aria-controls="semesters">
+            <svg aria-hidden="true"><use href="#cal"/></svg>
+            <span class="sr">Semester</span><span id="termName">Spring 2027</span>
+            <svg aria-hidden="true" class="chevron"><use href="#down"/></svg>
+          </button>
+          <fieldset id="semesters" hidden>
+            <legend class="sr">Select semester</legend>
+            <label><input class="sr" type="radio" name="term" value="Spring 2027" checked>Spring 2027<svg aria-hidden="true"><use href="#check"/></svg></label>
+            <label><input class="sr" type="radio" name="term" value="Fall 2026">Fall 2026<svg aria-hidden="true"><use href="#check"/></svg></label>
+          </fieldset>
+        </div>
+        <div class="query">
+          <svg><use href="#search"/></svg>
+          <input id="q" type="search" name="q" aria-label="Search courses, professors or CRNs" placeholder="Course, professor or CRN" autocomplete="off">
+          <kbd>/</kbd>
+          <button id="submit" aria-label="Search" type="submit"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </form>
+      <div id="examples"><span>Try Searching</span><button>CSAS 1114</button><button>Data Structures</button><button>Jason Hemann</button><button>Nathan Kahl</button></div>
+    </div>
+    <section id="workspace" aria-label="Course catalog">
+      <button id="toggle" aria-expanded="false" aria-controls="filters"><svg><use href="#sliders"/></svg>Filters</button>
+      <form id="filters">
+        <div class="row"><strong><svg><use href="#sliders"/></svg>Filters</strong><button type="reset">Clear filters</button></div>
+        <label>Subject<select name="subject"><option value="">All subjects</option><option value="CSAS">Computer Science</option><option value="DAVA">Data Visualization and Analysis</option><option value="MATH">Mathematics</option><option value="PSYC">Psychology</option></select></label>
+        <label>Credits<select name="credits"><option value="">Any credits</option><option value="1">1 credit</option><option value="2">2 credits</option><option value="3">3 credits</option><option value="4">4 credits</option></select></label>
+        <label>Meets on<select name="day"><option value="">Any day</option><option value="Mon">Monday</option><option value="Tue">Tuesday</option><option value="Wed">Wednesday</option><option value="Thu">Thursday</option><option value="Fri">Friday</option></select></label>
+        <label class="switch">Open seats only<input type="checkbox" name="open" value="1"></label>
+        <small>Demo sections only. Verify instructors, times and seats with the Registrar.</small>
+      </form>
+      <div id="results">
+        <div class="row"><h2 id="heading">Explore courses</h2><a id="all" href="?view=catalog">View all courses <svg><use href="#arrow"/></svg></a></div>
+        <div id="list"></div>
+      </div>
+      <article id="detail" tabindex="-1"></article>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-note">
+        <strong>Made with <span aria-label="love" role="img">💙</span> by Aidan Gunsel for Seton Hall students</strong>
+        <p>Unofficial <a href="https://www.shu.edu/math-compsci/b-s-computer-science-curriculum.html">CS curriculum</a> demo. Teaching assignments, times and seats are simulated.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/CoolAid48/SearchSHU" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://www.shu.edu/registrar/" target="_blank" rel="noopener">Contact the Registrar<svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/CoolAid48/SearchSHU/blob/main/LICENSE" target="_blank" rel="noopener">MIT License<svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="/about#privacy">Privacy policy</a>
+        <a href="/about#terms">Terms of use</a>
+      </div>
+    </div>
+  </footer>
+  <div role="status" id="notice"></div>
+  <div role="status" class="sr" id="status"></div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "SearchSHU",
+  "version": "0.1.0",
+  "license": "MIT",
+  "maintainers": ["Aidan"],
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "npm run build && node dist/server.js",
+    "test": "npm run build && node --test dist/catalog.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 390" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title description">
+  <title id="title">Across the Green at Seton Hall</title>
+  <desc id="description">An illustrated South Orange campus panorama. Presidents Hall and the Chapel of the Immaculate Conception frame the Green, with Walsh Library and the University Center in the distance.</desc>
+  <style>
+    .stone{fill:#dfedfc}
+    .edge{fill:#f4faff}
+    .shade{fill:#c4dcf6}
+    .roof{fill:#aacbef}
+    .glass{fill:#94bbe7}
+    .light{stroke:#eaf6ff}
+    .ink{stroke:#7ca5d4}
+    .fine{stroke-width:1}
+    .strong{stroke-width:2}
+    .horizon{opacity:.63}
+    /* Keep the skyline below the search controls on very wide displays. */
+    @media (min-width: 1650px) {
+      .skyline{transform:translateY(46px) scaleY(.882)}
+    }
+    @media (min-width: 2050px) {
+      .skyline{transform:translateY(109px) scaleY(.72)}
+    }
+    @media (min-width:2600px) {
+      .skyline{transform:translateY(175px) scaleY(.55)}
+    }
+    /* Keep both entrances in shot when the background is enlarged on phones. */
+    @media (max-width: 759px) {
+      #presidents-hall{transform:translate(96px,32px) scale(.91)}
+      #chapel{transform:translate(63px,35px) scale(.90)}
+      #left-garden{transform:translateX(65px)}
+      #right-garden{transform:translateX(-53px)}
+      #left-lamp{transform:translate(292px,373px)}
+      #right-lamp{transform:translate(1102px,373px) scale(-1,1)}
+    }
+    @media (max-width:400px) {
+      #presidents-hall{transform:translate(106px,76px) scale(.79)}
+      #chapel{transform:translate(179px,67px) scale(.81)}
+    }
+    /* Set the buildings further back under the wider tablet search bar. */
+    @media (min-width:760px) and (max-width:959px) {
+      #presidents-hall{transform:translate(56px,156px) scale(.565)}
+      #chapel{transform:translate(447px,120px) scale(.67)}
+      #left-garden{transform:translate(23px,63px) scale(.83)}
+      #right-garden{transform:translate(169px,45px) scale(.88)}
+      #right-lamp{transform:translate(1204px,373px) scale(-.82,.82)}
+      #left-lamp{transform:translate(213px,373px) scale(.82)}
+      .horizon{opacity:.45}
+    }
+    @media (min-width:960px) and (max-width:1150px) {
+      #presidents-hall{transform:translate(-3px,54px) scale(.85)}
+      #chapel{transform:translate(274px,68px) scale(.81)}
+      #left-garden{transform:translate(-8px,37px) scale(.9)}
+      #right-garden{transform:translate(137px,29px) scale(.92)}
+      #left-lamp{transform:translate(197px,373px) scale(.9)}
+      #right-lamp{transform:translate(1223px,373px) scale(-.9,.9)}
+    }
+    @media (max-width: 960px) {
+      .ink{stroke-width:2}
+      .sky{display:none}
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="slate" x2="0" y2="1">
+      <stop stop-color="#b0cfee"/><stop offset="1" stop-color="#c8e1fa"/>
+    </linearGradient>
+    <linearGradient id="lawn" x2="0" y2="1">
+      <stop stop-color="#d8ebff"/><stop offset="1" stop-color="#c6e0fb"/>
+    </linearGradient>
+    <linearGradient id="foliage" x2=".25" y2="1">
+      <stop stop-color="#e0f0ff"/><stop offset="1" stop-color="#bad7f4"/>
+    </linearGradient>
+    <pattern id="ashlar" width="55" height="34" patternUnits="userSpaceOnUse">
+      <rect width="55" height="34" fill="#e1effe"/>
+      <path d="M1 3H17V9H1ZM35 22H52V28H35ZM19 12H27V18H19Z" fill="#d5e8fb"/>
+      <path d="M2 10H27M8 10V16M28 3H46M37 3V9M19 31H30M41 21H51" stroke="#bfd9f5" stroke-width=".85"/>
+    </pattern>
+    <pattern id="shingle" width="14" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 1H14M0 5.5H14M3 1V5M10 6V10" stroke="#83aeda" opacity=".46" stroke-width=".75"/>
+    </pattern>
+    <g id="cross" stroke-width="2">
+      <path d="M0 0V-18M-6-12H6"/><circle cy="-12" r="3.4" stroke-width="1.2"/>
+    </g>
+    <g id="lancet">
+      <path d="M-4.5 0V-22Q-4-26 0-28Q4-26 4.5-22V0Z" class="glass"/>
+      <path d="M-4-14H4" class="light"/>
+      <path d="M-6 1H6M-6-22Q-5-27 0-30Q5-27 6-22" class="fine"/>
+    </g>
+    <g id="twins">
+      <use href="#lancet" x="-6.5"/><use href="#lancet" x="6.5"/>
+    </g>
+    <g id="stoneWindow">
+      <path d="M-8 0V-20Q-8-25 0-29Q8-25 8-20V0Z" class="glass"/>
+      <path d="M0 0V-27M-7-20H7" class="light"/>
+      <path d="M-10 1H10M-10-20Q-9-27 0-31Q9-27 10-20" class="fine"/>
+      <path d="M-2-32H2L1-28H-1Z" class="edge"/>
+    </g>
+    <g id="dormer">
+      <path d="M-10 0L-15-19L-10-30H2L10-21V0Z" class="shade"/>
+      <path d="M-9 0V-21L0-31L9-21V0Z" class="edge"/>
+      <path d="M-5 0V-18H5V0Z" class="glass"/>
+      <path d="M-4-10H4" class="light"/>
+    </g>
+    <g id="stack">
+      <path d="M-5 0V-26H5V0" class="stone"/>
+      <path d="M1-26V0H5V-26Z" class="shade"/>
+      <path d="M-6-23H6V-27H-6Z" class="edge"/>
+    </g>
+    <g id="gableEnd">
+      <path d="M-34 0V-120L0-176L34-120V0Z" fill="url(#ashlar)"/>
+      <path d="M-37-118L0-178L37-118M-31-119L0-169L31-119" class="strong"/>
+      <use href="#stoneWindow" y="-103"/>
+      <use href="#stoneWindow" y="-62"/>
+      <use href="#twins" y="-17"/>
+    </g>
+    <!-- The chapel's paired lancets and the trefoils in the glass. -->
+    <g id="tracery">
+      <path d="M-12 0V-53Q-12-69 0-76Q12-69 12-53V0Z" class="glass"/>
+      <path d="M-14 1V-53Q-14-70 0-79Q14-70 14-53V1ZM-16 2H16"/>
+      <path d="M0 0V-49Q0-55-6-59Q-11-55-11-49M0-49Q0-55 6-59Q11-55 11-49M-11-15H11M-11-37H11" class="light"/>
+      <circle cy="-64" r="4.5" class="light"/>
+      <circle cx="-5.5" cy="-54" r="1.6" class="edge" stroke="none"/>
+      <circle cx="5.5" cy="-54" r="1.6" class="edge" stroke="none"/>
+    </g>
+    <g id="buttress">
+      <path d="M-6 0V-63L-4-72V-117L-2-122V-159L2-167L6-159V0Z" class="shade"/>
+      <path d="M-6-63H6M-4-117H6M-2-158H6M-4-73H6M-2-122H6"/>
+    </g>
+    <g id="galleryBay" class="fine">
+      <path d="M-7 0V-36A7 8 0 0 1 7-36V0Z" class="glass"/>
+      <path d="M0 0V-42M-7-34H7M-7-19H7" class="light"/>
+    </g>
+
+    <!-- Landscaping and furniture along the walks. -->
+    <g id="elm">
+      <path fill="url(#foliage)" d="M-4-39C-19-28-33-32-37-42C-49-38-62-48-57-60C-68-65-66-81-56-87C-63-101-48-112-41-111C-43-124-27-132-17-129C-8-146 17-142 22-130C36-135 46-124 45-113C62-109 64-96 60-89C74-81 70-63 61-60C68-42 50-31 38-37C29-23 6-31-4-39Z"/>
+      <path fill="#b3d2f3" stroke="none" opacity=".76" d="M-55-60Q-44-53-33-63Q-24-51-8-60Q1-48 17-61Q30-55 36-67Q56-60 64-80Q70-67 59-60Q62-34 38-39Q24-24 5-38L-5-41Q-25-29-37-45Q-51-41-55-60Z"/>
+      <path d="M-47-89Q-43-101-31-99Q-30-110-20-111M5-117Q17-122 23-108Q34-109 35-100M30-76Q33-87 46-85M-21-76Q-13-90-4-83M-47-58Q-45-65-37-66" class="fine" opacity=".7"/>
+      <path d="M-6 0C-1-14-1-36-9-47L-30-69L-10-54L-13-80L-5-52L1-46L6-84L6-57L25-90L18-69L36-78L16-64L7-47L28-55L7-42Q1-19 7 0Z" stroke="none" fill="#89afd9"/>
+      <path d="M-15-59L-23-83M-20-75L-31-85M5-70L-4-99M6-73L12-103M29-55L39-67M-26-65L-40-70"/>
+    </g>
+    <g id="fir">
+      <path d="M0 0V-28" stroke-width="4"/>
+      <path d="M0-112L-14-78L-8-79L-23-53L-14-55L-28-30L-19-32L-34-9Q-4-1 31-11L17-34L25-31L11-57L19-54L7-80L12-77Z" fill="#bad7f5"/>
+      <path d="M-20-29L-8-33M-13-55L-6-58M18-34L7-39M-11-78L-3-83M-4-16L9-21" class="light"/>
+    </g>
+    <g id="hedge">
+      <path d="M0 0Q-2-12 11-11Q17-28 32-18Q47-23 50-10Q64-14 66 0Z" fill="#b0cff1"/>
+      <path d="M9-6Q15-6 17-12M32-12Q40-16 43-9" class="light fine"/>
+    </g>
+    <g id="lamp">
+      <path d="M-3 0H3L2-12H1V-62H-1V-12H-2Z" fill="#94bce8"/>
+      <path d="M-5-76H5L3-62H-3Z" class="edge"/>
+      <path d="M-7-76L0-82L7-76ZM0-82V-85M-3-61H3M0-76V-63" class="shade"/>
+      <path d="M1-55H22M4-54H20V-26L12-30L4-26Z" fill="#91b8e5"/>
+      <path d="M5-51H19M8-40L12-46L16-40L12-35Z" class="light fine"/>
+    </g>
+    <g id="bench" fill="#c4dcf8">
+      <path d="M4 0V-14M37 0V-14M0-8H41V-5H0ZM0-17H41V-11H0Z"/>
+      <path d="M0-14H41M-2-11V-7M43-11V-7" class="fine"/>
+    </g>
+  </defs>
+
+  <g class="sky" stroke="#b0ceef" stroke-width="1.4">
+    <path d="M-10 112H78C76 102 68 98 59 100C54 87 44 83 34 87C25 62 2 67-9 76M63 122H97M218 144H312Q310 135 297 136Q293 117 273 125Q260 101 241 114Q228 120 228 134Q220 134 218 144M241 153H272"/>
+    <path d="M1342 105H1460M1354 105Q1356 92 1370 94C1372 78 1387 70 1401 78Q1411 44 1447 61M1327 115H1370M1126 171H1211Q1207 156 1192 161C1187 141 1164 139 1156 159Q1135 153 1126 171"/>
+    <path d="M226 66Q235 65 240 73Q244 65 256 63M259 83Q266 82 270 88Q273 82 280 81M1131 88Q1140 87 1145 96Q1151 87 1163 86M1183 112Q1190 110 1195 116Q1199 109 1206 110" stroke="#98bce5" stroke-width="1.9"/>
+  </g>
+
+  <g class="skyline">
+    <!-- A low, distant skyline. Leave the middle of the sky open for search. -->
+    <g class="horizon" stroke="#96bde5" stroke-width="1.25">
+      <path fill="#d0e6fb" stroke="none" d="M0 258Q135 250 281 281T508 325Q567 319 633 341Q710 329 801 343Q833 333 855 336Q912 316 951 321Q1098 278 1168 282T1440 250V371H0Z"/>
+      <g id="walsh-library" transform="translate(422 352)">
+        <path d="M-98 0V-40L-23-60H23L83-39V0Z" class="stone"/>
+        <path d="M-96-36L-20-55M-94-24L-21-40M21-55L81-35M20-40L82-24"/>
+        <path d="M-89-22V0M-77-25V0M-64-28V0M-49-31V0M-33-34V0M34-33V0M48-29V0M61-25V0M73-22V0" stroke-width="5" stroke="#b3d2ef"/>
+        <path d="M-23 0V-70L-11-74H11L23-70V0" class="edge"/>
+        <path d="M-22-70Q-20-84-5-85Q-4-90 0-90Q4-90 5-85Q20-84 22-70L11-74H-11Z" fill="#b1d0f2"/>
+        <path d="M0-89V-98M-3-95H3M-10-74Q-9-83-2-86M10-74Q9-83 2-86M-11-73V0M11-73V0"/>
+        <path d="M-23-55L-11-58H11L23-55M-23-25L-11-27H11L23-25"/>
+        <path d="M-17-49V-30M-4-51V-33M4-51V-33M17-49V-30M-17-63V-61M-4-66V-64M4-66V-64M17-63V-61" stroke-width="5" stroke="#a6c7eb"/>
+      </g>
+      <g id="university-center" transform="translate(993 349)">
+        <path d="M-106 0V-39H127V0Z" class="stone"/>
+        <path d="M-110-38L-99-54H124L135-38Z" class="shade"/>
+        <path d="M-100-19H124V-2H-100Z" fill="#bcd9f5"/>
+        <path d="M-96-33V-25M-83-33V-25M-70-33V-25M-57-33V-25M-44-33V-25M-31-33V-25" stroke="#accdf0" stroke-width="6"/>
+        <path d="M15-41H117V-19H15Z" fill="#b6d4f4"/>
+        <path d="M23-40V0M47-40V0M72-40V0M97-40V0" stroke-width="4" class="light"/>
+        <circle cx="35" cy="-30" r="7" class="edge"/><circle cx="35" cy="-30" r="4"/>
+        <path d="M-13-55V-73L-1-78L11-73V-55ZM-1-78V-83M-3-81H1" class="edge"/>
+        <path d="M-18 0V-60H16V0" class="stone"/>
+        <path d="M-10-10V-54H8V-10ZM-7-63V-70H5V-63Z" fill="#b5d5f6"/>
+        <path d="M-1-54V-10M-10-39H8M-10-20H8"/>
+      </g>
+      <use href="#elm" transform="translate(349 353) scale(.71)"/>
+      <use href="#elm" transform="translate(482 355) scale(-.47 .48)"/>
+      <use href="#elm" transform="translate(525 354) scale(.34)"/>
+      <use href="#elm" transform="translate(581 352) scale(.23)"/>
+      <use href="#elm" transform="translate(873 350) scale(.32)"/>
+      <use href="#elm" transform="translate(936 352) scale(-.43 .42)"/>
+      <use href="#elm" transform="translate(1083 354) scale(.7)"/>
+    </g>
+
+    <!-- Presidents Hall, looking toward the central projecting gable. -->
+    <g id="presidents-hall" class="ink" stroke-width="1.55">
+      <use href="#stack" x="35" y="198"/><use href="#stack" x="49" y="198"/>
+      <use href="#stack" x="244" y="198"/><use href="#stack" x="258" y="198"/>
+      <path d="M-15 359V225H323V359Z" fill="url(#ashlar)"/>
+      <path d="M-17 230L-7 188H307L327 230Z" fill="url(#slate)"/>
+      <path d="M-17 230L-7 188H307L327 230Z" fill="url(#shingle)"/>
+      <path d="M0 232H322M0 236H322M0 343H322"/>
+      <use href="#dormer" x="48" y="228"/><use href="#dormer" x="74" y="228"/>
+      <use href="#dormer" x="220" y="228"/><use href="#dormer" x="246" y="228"/>
+      <use href="#lancet" x="48" y="279"/><use href="#lancet" x="74" y="279"/>
+      <use href="#lancet" x="220" y="279"/><use href="#lancet" x="246" y="279"/>
+      <use href="#lancet" x="48" y="326"/><use href="#lancet" x="74" y="326"/>
+      <use href="#lancet" x="220" y="326"/><use href="#lancet" x="246" y="326"/>
+      <use href="#gableEnd" transform="translate(-3 352)"/>
+      <use href="#gableEnd" transform="translate(293 352)"/>
+
+      <!-- Slender white belfry with a flared, four-sided slate cap. -->
+      <g transform="translate(146 0)">
+        <path d="M-19 158L-15 135V113L6 108L17 113V137L20 158Z" class="edge"/>
+        <path d="M7 109L17 113V137L20 158H7Z" class="shade"/>
+        <path d="M-21 158L-20 147L-16 135L-13 148V158ZM2 158V149L6 136L10 149V158Z" class="edge"/>
+        <path d="M-8 143V126Q-8 123-4 121Q0 123 0 126V143ZM10 140V126L12 123L14 126V140Z" class="glass"/>
+        <path d="M-11 126L-4 119L3 126M-8 132H0M-8 136H0M-8 139H0" class="fine"/>
+        <path d="M-22 113L-16 105L0 52L16 105L22 113L6 109Z" fill="url(#slate)"/>
+        <path d="M0 52L16 105L22 113L6 109Z" class="glass"/>
+        <path d="M-16 105L5 101L16 105M-16 116L6 112L17 116M-1 58L-2 50H2L1 58" class="fine"/>
+        <use href="#cross" y="51"/>
+      </g>
+      <path d="M83 208L109 157H182L210 208Z" fill="url(#slate)"/>
+      <path d="M83 208L109 157H182L210 208Z" fill="url(#shingle)"/>
+      <path d="M109 157H182M107 160H185M104 189L110 176L116 189ZM181 189L187 176L193 189Z" class="edge"/>
+      <path d="M110 176V188L116 189ZM187 176V188L193 189Z" class="glass"/>
+      <path d="M86 351V208H206V351Z" fill="url(#ashlar)"/>
+      <path d="M83 208H209M84 212H208M87 215H206M86 340H206"/>
+      <path d="M87 217H206" stroke-width="3" stroke-dasharray="2 5" opacity=".6"/>
+      <use href="#twins" x="102" y="252"/>
+      <use href="#stoneWindow" x="102" y="292"/>
+      <use href="#twins" x="102" y="334"/>
+      <use href="#twins" x="190" y="252"/>
+      <use href="#stoneWindow" x="190" y="292"/>
+      <use href="#twins" x="190" y="334"/>
+      <path d="M115 352V205L124 186V177H129L146 149L163 177H168V186L177 205V352Z" fill="url(#ashlar)"/>
+      <path d="M112 206L121 186V176H127L146 145L165 176H171V186L180 206" class="strong"/>
+      <path d="M142 152V142H150V152L146 156Z" class="shade"/>
+      <circle cx="146" cy="170" r="3.6" class="stone"/>
+      <path d="M125 250V214Q125 198 146 187Q167 198 167 214V250ZM128 293V271Q129 264 146 257Q163 264 164 271V293Z" class="shade"/>
+      <path d="M122 216Q123 195 146 184Q169 195 170 216M124 252H168M126 295H166" class="strong"/>
+      <path d="M142 185L146 182L150 185L148 191H144Z" class="edge"/>
+      <use href="#lancet" transform="translate(135 247) scale(.86 1.41)"/>
+      <use href="#lancet" transform="translate(135 291) scale(.84 0.85)"/>
+      <use href="#lancet" transform="translate(146 247) scale(.86 1.73)"/>
+      <use href="#lancet" transform="translate(146 291) scale(.84 1)"/>
+      <use href="#lancet" transform="translate(157 247) scale(.86 1.41)"/>
+      <use href="#lancet" transform="translate(157 291) scale(.84 0.85)"/>
+      <path d="M123 338V304H169V338Z" class="roof"/>
+      <path d="M121 301H171V306H121Z" class="edge"/>
+      <use href="#lancet" transform="translate(130 337) scale(.93 1)"/>
+      <use href="#lancet" transform="translate(141 337) scale(.93 1)"/>
+      <use href="#lancet" transform="translate(152 337) scale(.93 1)"/>
+      <use href="#lancet" transform="translate(163 337) scale(.93 1)"/>
+      <path d="M125 337H167L181 358H111Z" class="stone"/>
+      <path d="M124 340H169M122 343H171M120 346H173M118 349H175M116 352H177M114 355H179" class="fine"/>
+      <path d="M104 359V348L119 332V329H125V336L111 353V359ZM188 359V348L173 332V329H167V336L181 353V359Z" class="shade"/>
+      <path d="M120 326H125M167 326H172M102 359H190" class="strong"/>
+    </g>
+
+    <!-- Chapel of the Immaculate Conception. Three lancets, a statue niche
+         high on the facade and a smaller pointed entrance porch. -->
+    <g id="chapel" class="ink" stroke-width="1.65">
+      <path d="M1098 353V273H1452V353Z" fill="url(#ashlar)"/>
+      <path d="M1089 272L1101 245H1455V274Z" fill="url(#slate)"/>
+      <path d="M1089 272L1101 245H1455V274Z" fill="url(#shingle)"/>
+      <path d="M1091 276H1450M1091 331H1450M1091 335H1450"/>
+      <use href="#galleryBay" x="1114" y="326"/>
+      <use href="#galleryBay" x="1136" y="326"/>
+      <use href="#galleryBay" x="1158" y="326"/>
+      <use href="#galleryBay" x="1406" y="326"/>
+      <use href="#galleryBay" x="1428" y="326"/>
+      <path d="M1168 352V236L1280 101L1392 236V352Z" fill="url(#ashlar)"/>
+      <path d="M1166 236L1280 97L1394 236L1390 239L1280 106L1170 239Z" class="edge"/>
+      <path d="M1168 239L1280 107L1392 239" stroke="#b1ceef" stroke-width="3"/>
+      <path d="M1274 105L1277 95H1283L1286 105Z" class="shade"/>
+      <use href="#cross" transform="translate(1280 96) scale(1.14)"/>
+      <!-- The small niche over the central stained glass. -->
+      <path d="M1270 172V150Q1270 142 1280 136Q1290 142 1290 150V172Z" class="shade"/>
+      <path d="M1273 170V151Q1273 145 1280 141Q1287 145 1287 151V170Z" class="glass"/>
+      <path d="M1275 168L1277 155L1276 151Q1280 143 1284 151L1283 156L1285 168Z" class="edge fine"/>
+      <path d="M1268 173H1292M1267 175H1293"/>
+      <path d="M1165 343H1395V352H1165ZM1167 326H1393" class="shade"/>
+      <path d="M1161 353V310L1165 302V270L1169 264V235H1177V353ZM1399 353V310L1395 302V270L1391 264V235H1383V353Z" class="shade"/>
+      <path d="M1161 310H1177M1165 270H1177M1167 236H1177M1383 310H1399M1383 270H1395M1383 236H1393"/>
+      <use href="#tracery" x="1212" y="311"/>
+      <use href="#tracery" x="1348" y="311"/>
+      <path d="M1256 268V225Q1256 198 1280 184Q1304 198 1304 225V268Z" class="shade"/>
+      <path d="M1261 265V225Q1261 201 1280 190Q1299 201 1299 225V265Z" class="glass"/>
+      <g class="light" stroke-width="1.45">
+        <path d="M1262 264V230q0-7 6-11q6 4 6 11v34M1262 247h12M1262 234h12"/>
+        <path d="M1274 264V230q0-7 6-11q6 4 6 11v34M1274 247h12M1274 234h12"/>
+        <path d="M1286 264V230q0-7 6-11q6 4 6 11v34M1286 247h12M1286 234h12"/>
+        <circle cx="1280" cy="204" r="5"/><circle cx="1272" cy="214" r="4"/><circle cx="1288" cy="214" r="4"/>
+      </g>
+      <path d="M1256 268H1304M1255 271H1305" class="strong"/>
+      <use href="#buttress" x="1247" y="352"/>
+      <use href="#buttress" transform="translate(1313 352) scale(-1 1)"/>
+      <path d="M1240 343V302L1280 257L1320 302V343Z" fill="url(#ashlar)"/>
+      <path d="M1237 303L1280 254L1323 303M1241 306L1280 262L1319 306" class="strong"/>
+      <path d="M1252 344V312Q1252 293 1280 277Q1308 293 1308 312V344Z" class="shade"/>
+      <path d="M1258 344V312Q1258 296 1280 284Q1302 296 1302 312V344Z" class="glass"/>
+      <path d="M1258 309H1302M1280 285V343M1262 313H1276V338H1262ZM1284 313H1298V338H1284Z" class="light fine"/>
+      <path d="M1277 269H1283L1282 275H1278Z" class="edge"/>
+      <path d="M1226 343H1334L1370 365H1190Z" class="stone"/>
+      <path d="M1220 347H1340M1214 351H1346M1207 355H1353M1201 359H1359M1194 363H1366" class="fine"/>
+      <path d="M1193 364V347L1235 329V343M1207 358V341M1222 350V335M1367 364V347L1325 329V343M1353 358V341M1338 350V335M1240 343V329L1220 347V364M1320 343V329L1340 347V364"/>
+    </g>
+    <!-- The Green's diagonal walks converge on the circular plaza. -->
+    <path d="M0 353Q238 360 492 351T1002 350L1440 356V390H0Z" fill="url(#lawn)"/>
+    <g fill="#f2f8ff" stroke="#afcfee" stroke-width="1.15">
+      <path d="M113 358H184L690 366H744L1192 365H1367L775 377H647Z"/>
+      <path d="M375 390L688 368L486 351H509L720 365L961 351H988L757 368L1094 390H954L721 375L508 390Z"/>
+      <path d="M702 374L681 390H759L738 374L728 367L725 347H717L712 365Z" opacity=".65"/>
+      <ellipse cx="720" cy="370" rx="79" ry="8.5"/>
+      <ellipse cx="720" cy="370" rx="40" ry="4.3" fill="#dcecff"/>
+    </g>
+    <g class="ink" stroke-width="1.35">
+      <g id="left-garden">
+        <use href="#fir" transform="translate(51 361) scale(.65)"/>
+        <use href="#hedge" transform="translate(32 361) scale(.91)"/>
+        <use href="#hedge" transform="translate(177 359) scale(.76)"/>
+        <use href="#hedge" transform="translate(258 363) scale(1.15)"/>
+        <use href="#elm" transform="translate(3 370) scale(-1.12 1.28)"/>
+        <use href="#elm" transform="translate(305 371) scale(.97 .95)"/>
+      </g>
+      <use href="#fir" transform="translate(368 362) scale(.72 .68)"/>
+      <g id="right-garden">
+        <use href="#hedge" transform="translate(1053 364) scale(.9)"/>
+        <use href="#hedge" transform="translate(1140 361) scale(.79)"/>
+        <use href="#hedge" transform="translate(1370 361) scale(.83)"/>
+        <use href="#elm" transform="translate(1120 369) scale(-.89 .96)"/>
+        <use href="#elm" transform="translate(1454 369) scale(1.3 1.49)"/>
+      </g>
+      <use href="#lamp" id="left-lamp" transform="translate(221 373) scale(1.04)"/>
+      <use href="#lamp" id="right-lamp" transform="translate(1172 373) scale(-1 1)"/>
+      <use href="#lamp" transform="translate(453 361) scale(.55)"/>
+      <use href="#lamp" transform="translate(976 361) scale(-.55 .55)"/>
+      <use href="#bench" transform="translate(376 366) scale(.85)"/>
+      <use href="#bench" transform="translate(1022 366) scale(.85)"/>
+      <path d="M289 372H320M211 373H232M1106 370H1133M1159 374H1183M368 367H414M1017 367H1060" opacity=".7"/>
+    </g>
+    <g stroke="#9dc0e6" stroke-width="1.2">
+      <path d="M0 379Q200 370 348 390H0ZM1440 376Q1250 370 1103 390H1440Z" fill="#bad8f6"/>
+      <path d="M83 370H125M238 379H264M359 373H386M504 360H527M451 369H465M932 365H944M1049 379H1061M1183 380H1220M1341 371H1388"/>
+    </g>
+  </g>
+</svg>
