@@ -1,41 +1,27 @@
 # SearchSHU
 
-A small, unofficial read-only prototype for exploring a semester of courses. All six courses, both terms and all section details are fictional. The project makes no requests to Banner or PirateNet. It runs locally with TypeScript in the browser and on the Node.js server.
+SearchSHU helps Seton Hall students find courses, compare sections and plan a semester using data from [Seton Hall’s public Ellucian Banner class search](https://bannerapps.shu.edu/StudentRegistrationSsb/ssb/term/termSelection?mode=search).
 
-SearchSHU is an independent, student-developed project and is not officially affiliated with, endorsed by, or maintained by Seton Hall University. The MIT License applies to the project's original source code. University trademarks, branding, and third-party course data are excluded from this license.
+## Using SearchSHU
 
-## Running SearchSHU Locally (for now)
+- **Find a course.** Choose a semester and search by title, professor, course code or CRN. Press `/` to focus the search bar. Enter a subject code like `CSAS` to see just that department.
+- **Narrow your results.** By default, results include all campuses and academic levels. Filter by campus, level, subject, delivery method, credits, weekday or open seats. Subject and delivery options update as you change campus or level.
+- **Compare sections.** Check instructors, meeting times, locations, prerequisites and restrictions. Select a CRN to copy it. Meeting times are Eastern.
+- **Track availability.** Open **Seat history** to see recorded changes. Visit **Status** to check Banner availability, import progress and the latest seat checks.
+- **Save courses.** Bookmark courses to revisit them across semesters in **Saved**.
 
-1. Install [Node.js (LTS)](https://nodejs.org/) and [VS Code](https://code.visualstudio.com/).
-2. Clone this repository or select **Code → Download ZIP** and extract it.
-3. Open the `SearchSHU` folder in VS Code.
-4. Open a terminal (**Terminal → New Terminal**) and run:
+### Plan your week
 
-```powershell
-npm.cmd ci
-npm.cmd run dev
-```
+Choose **Add to schedule** beside a section, then open **Schedule** to see your week, total credits and potential time conflicts. Each semester has its own plan. Bookmarks and schedules stay in this browser on this device.
 
-5. Open [localhost:3000](http://localhost:3000) in your browser.
+Seat counts can change between updates. Adding a section does NOT reserve a seat or register you. Confirm the details and [register in Banner](https://bannerapps.shu.edu/StudentRegistrationSsb/ssb/registration).
 
+## Run locally
 
-> [NOTE]
-> On macOS/Linux, use `npm` instead of `npm.cmd`.
-> Restart the server after modifying TypeScript files.
+With Node.js 24 installed, run `npm ci` and `npm run dev`, then open [localhost:3000](http://127.0.0.1:3000). A fresh checkout starts with an empty database. See the [setup and deployment guide](DEPLOYMENT.md) to load courses or host SearchSHU with Docker. Run `npm test` for the offline test suite.
 
-## Tracing a search
+## About
 
-1. [public/index.html](public/index.html) defines the form. [public/style.css](public/style.css) controls the layout.
-2. [src/app.ts](src/app.ts) turns the form into a request such as [GET /api/courses?q=Chen&open=1](http://127.0.0.1:3000/api/courses?q=Chen&open=1). It cancels older requests as you type.
-3. [src/server.ts](src/server.ts) receives the request and calls the search function in [src/catalog.ts](src/catalog.ts). The browser renders the returned JSON.
-4. [src/catalog.test.ts](src/catalog.test.ts) documents how combinations of filters should behave. The compiler generates the JavaScript in `dist/`. Edit the TypeScript source.
+Created for Seton Hall students by Aidan Gunsel ’30. Inspired by [SearchNEU](https://searchneu.com/).
 
-## Explore the interface (no real Banner integration yet)
-
-The interaction design takes inspiration from [SearchNEU](https://searchneu.com/). The project uses original TypeScript, styling and a campus illustration. No SearchNEU code, artwork, data feed or credentials are required.
-
-- On the home page, select a term, search with Enter or try an example. Select Catalog to see all courses.
-- Search results update as you type. Press `/` to focus the search field. Select a result to open it alongside the list. On phones use Back to results. The URL records the term, query, filters and explicit selection.
-- Select a bookmark to save a course across terms on this browser. Private browsing or clearing local storage may remove your list.
-- The count on each card covers the sections matching all active filters. A Friday lab counts as a Friday meeting. "Meets on" does not exclude classes meeting on additional days.
-- Select a CRN to copy it. No registration is performed. Clipboard access requires a supported browser on localhost or HTTPS. The demo data is static.
+SearchSHU is an unofficial project with no affiliation to Seton Hall University or Ellucian Banner. The [MIT License](LICENSE) covers SearchSHU’s original code. University branding and third-party course data are excluded.

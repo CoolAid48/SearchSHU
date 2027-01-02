@@ -1,5 +1,11 @@
 node_modules/
 dist/
 .env*
-imports/
+!.env.example
+.runtime/
+/data/
+/imports/
+*.sqlite*
 *.log
+desktop.ini
+.DS_Store

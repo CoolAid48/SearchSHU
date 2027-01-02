@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Banner status · SearchSHU</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/status.css">
+  <script type="module" src="/status.js"></script>
+</head>
+<body data-view="status">
+  <!-- site header -->
+  <main>
+    <div class="status-hero">
+      <div class="eyebrow">SETON HALL UNIVERSITY</div>
+      <h1>Banner <em>status.</em></h1>
+      <div class="services">
+        <section class="activity" aria-label="Ellucian Banner">
+          <div><strong>Ellucian Banner</strong><span class="signal" id="bannerHealth">Checking</span></div>
+          <span id="bannerCheck">Checking SHU class search…</span>
+        </section>
+        <section class="activity" aria-label="SearchSHU importer">
+          <div><strong>SearchSHU importer</strong><span class="signal" id="health">Checking</span></div>
+          <span id="activity">Connecting to the importer…</span>
+        </section>
+      </div>
+    </div>
+    <div class="dashboard">
+      <noscript>Enable JavaScript to see the latest import status.</noscript>
+      <div id="network" role="alert" hidden></div>
+      <section id="monitor" hidden aria-label="Banner course imports">
+        <div class="stats">
+          <section>
+            <div class="stat-label"><svg aria-hidden="true"><use href="#book"/></svg>Searchable sections</div>
+            <strong id="sections"></strong><span id="coverageText"></span>
+          </section>
+          <section>
+            <div class="stat-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/></svg>Details imported</div>
+            <strong id="detailed"></strong><span id="remaining"></span>
+          </section>
+          <section>
+            <div class="stat-label"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><use href="#check"/></svg>Current seat checks</div>
+            <strong id="fresh"></strong><span id="cadence"></span>
+          </section>
+        </div>
+        <div id="alert" hidden></div>
+        <details id="retries" hidden>
+          <summary id="retrySummary"></summary>
+          <ul id="retryList"></ul>
+        </details>
+        <section class="terms" aria-labelledby="semesterTitle">
+          <div class="row">
+            <h2 id="semesterTitle">Semester coverage</h2>
+            <button id="refresh" type="button">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.5 6M20 4v6h-6"/></svg>Refresh
+            </button>
+          </div>
+          <div class="table-frame">
+            <table aria-labelledby="semesterTitle">
+              <thead><tr><th>Semester</th><th>Subjects</th><th>Courses</th><th>Sections</th><th>Section details</th><th>Oldest seat check</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p>Details include descriptions, prerequisites, restrictions and attributes. Seat checks cover active semesters only.</p>
+        </section>
+        <dl class="worker">
+          <div><dt>Last heartbeat</dt><dd id="beat"></dd></div>
+          <div><dt>Next seat check</dt><dd id="next"></dd></div>
+          <div><dt>Verified backup</dt><dd id="backup"></dd></div>
+        </dl>
+      </section>
+      <p class="source-note">The Banner check tests <a href="https://bannerapps.shu.edu/StudentRegistrationSsb/ssb/term/termSelection?mode=search" target="_blank" rel="noopener">SHU’s public class search</a> every five minutes while this page is in use. Individual sections and sign-in services may differ.</p>
+      <p id="timestamp" role="status">Checking the latest import…</p>
+    </div>
+  </main>
+  <!-- site footer -->
+  <!-- planner -->
+</body>
+</html>

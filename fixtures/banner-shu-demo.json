@@ -1,0 +1,52 @@
+[
+  {
+    "success": true, "pathMode": "search", "totalCount": 3,
+    "pageOffset": 0, "pageMaxSize": 2, "sectionsFetchedCount": 3,
+    "data": [
+      {
+        "term": "209910", "termDesc": "Simulated Spring 2099",
+        "subject": "DEMO", "courseNumber": "0101", "courseDisplay": "0101",
+        "courseTitle": "Program Design", "sequenceNumber": "BA", "courseReferenceNumber": "00123",
+        "creditHours": null, "creditHourLow": 3, "creditHourHigh": null, "creditHourIndicator": null,
+        "faculty": [
+          {"displayName": "Alex Example", "emailAddress": "alex@example.invalid", "bannerId": "demo-only"}
+        ],
+        "meetingsFaculty": [
+          {
+            "faculty": [],
+            "meetingTime": {"monday": true, "wednesday": true, "beginTime": "0930", "endTime": "1045"}
+          }
+        ]
+      },
+      {
+        "term": "209910", "termDesc": "Simulated Spring 2099",
+        "subject": "DEMO", "courseNumber": "0200", "courseDisplay": "0200",
+        "courseTitle": "Independent Project", "sequenceNumber": "VU", "courseReferenceNumber": "00124",
+        "creditHours": null, "creditHourLow": 1, "creditHourHigh": 3, "creditHourIndicator": "TO",
+        "faculty": [],
+        "meetingsFaculty": [
+          {"faculty": [], "meetingTime": {"beginTime": null, "endTime": null, "building": null, "room": null}}
+        ]
+      }
+    ]
+  },
+  {
+    "success": true, "pathMode": "search", "totalCount": 3,
+    "pageOffset": 2, "pageMaxSize": 2, "sectionsFetchedCount": 3,
+    "data": [
+      {
+        "term": "209910", "termDesc": "Simulated Spring 2099",
+        "subject": "DEMO", "courseNumber": "0101", "courseDisplay": "0101",
+        "courseTitle": "Program Design", "sequenceNumber": "BB", "courseReferenceNumber": "00125",
+        "creditHours": null, "creditHourLow": 3, "creditHourHigh": null,
+        "faculty": [{"displayName": "Sam Sample"}],
+        "meetingsFaculty": [
+          {
+            "faculty": [{"displayName": "Sam Sample"}, {"displayName": "Lee Example"}],
+            "meetingTime": {"tuesday": true, "beginTime": "1400", "endTime": "1515"}
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,48 @@
+name: SearchSHU checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check the release file list
+        run: |
+          if git ls-files | grep -Ei '(^|/)(desktop\.ini|\.runtime|data|imports|node_modules|dist)(/|$)|\.sqlite[^/]*$|\.log$|(^|/)\.env($|\.)' | grep -vxF '.env.example'; then
+            echo "Remove local files from Git before publishing."
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm test
+      - run: docker compose config --quiet
+      - run: docker compose build
+      - name: Smoke test both services with an empty database
+        run: |
+          docker compose up -d --no-build --wait --wait-timeout 150
+          curl -fsS http://127.0.0.1:3000/healthz
+          curl -fsS http://127.0.0.1:3000/status > /dev/null
+          curl -fsS http://127.0.0.1:3000/api/status | node -e "const s=JSON.parse(require('node:fs').readFileSync(0)); if (!s.worker.running || !s.worker.lastBackup || s.sections !== 0) process.exit(1)"
+          docker compose exec -T worker node --input-type=module -e "import {chromium} from 'playwright-core'; const b=await chromium.launch({channel:'chromium'}); await b.close()"
+      - name: Verify container packaging and restore a backup in isolation
+        run: |
+          docker compose exec -T web node -e "if (require('node:fs').existsSync('dist/test') || process.getuid() === 0) process.exit(1)"
+          docker compose exec -T worker sh -ec '
+            set -- /app/backups/auto-*.sqlite
+            test -f "$1"
+            export SEARCHSHU_DATA_DIR="$(mktemp -d)"
+            node dist/database/restore.js "$1"
+            node dist/database/cli.js progress
+          '
+      - if: failure()
+        run: docker compose logs --tail 100
+      - if: always()
+        run: docker compose down

@@ -2,16 +2,33 @@
   "name": "SearchSHU",
   "version": "0.1.0",
   "license": "MIT",
-  "maintainers": ["Aidan"],
+  "maintainers": [
+    "Aidan"
+  ],
   "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc",
+    "start": "node dist/server.js",
+    "worker": "node dist/worker.js",
     "dev": "npm run build && node dist/server.js",
-    "test": "npm run build && node --test dist/catalog.test.js"
+    "db:setup": "npm run build && node dist/database/cli.js setup",
+    "db:progress": "npm run build && node dist/database/cli.js progress",
+    "db:status": "npm run build && node dist/database/cli.js status",
+    "db:backup": "npm run build && node dist/database/cli.js backup",
+    "scrape": "npm run build && node dist/scraper/cli.js",
+    "import:banner": "npm run build && node dist/scraper/import.js",
+    "refresh:banner": "npm run build && node dist/scraper/import.js --refresh",
+    "test": "npm run build && node --test dist/test/operations.test.js dist/test/schedule.test.js dist/test/search.test.js dist/test/store.test.js dist/test/seats.test.js dist/test/banner.test.js dist/test/details.test.js dist/test/import.test.js"
   },
   "devDependencies": {
     "@types/node": "20.19.43",
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "entities": "9.0.1",
+    "libsql": "0.5.29",
+    "parse5": "8.1.1",
+    "playwright-core": "1.55.1"
   }
 }

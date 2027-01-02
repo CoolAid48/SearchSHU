@@ -1,0 +1,40 @@
+{
+  "success": true,
+  "totalCount": 3,
+  "pageOffset": 0,
+  "data": [
+    {
+      "term": "209901", "termDesc": "Simulated Spring 2099",
+      "subject": "DEMO", "courseNumber": "0101", "sequenceNumber": "01",
+      "courseReferenceNumber": "00123", "courseTitle": "Program Design",
+      "creditHours": 3, "campusDescription": "Demo Campus",
+      "instructionalMethodDescription": "In person",
+      "maximumEnrollment": 24, "seatsAvailable": 4, "waitAvailable": 2, "openSection": true,
+      "meetingsFaculty": [
+        {
+          "faculty": [{"displayName": "Alex Example"}],
+          "meetingTime": {"monday": true, "wednesday": true, "beginTime": "0930",
+            "endTime": "1045", "buildingDescription": "Sample Hall", "room": "103"}
+        },
+        {
+          "faculty": [{"displayName": "Alex Example"}, {"displayName": "Sam Sample"}],
+          "meetingTime": {"friday": true, "beginTime": "1200", "endTime": "1250", "room": "Lab 1"}
+        }
+      ]
+    },
+    {
+      "term": "209901", "termDesc": "Simulated Spring 2099",
+      "subject": "DEMO", "courseNumber": "0101", "sequenceNumber": "02",
+      "courseReferenceNumber": "00124", "courseTitle": "Program Design",
+      "creditHours": 3, "maximumEnrollment": 25, "seatsAvailable": 0,
+      "openSection": false, "waitAvailable": 0, "meetingsFaculty": []
+    },
+    {
+      "term": "209901", "termDesc": "Simulated Spring 2099",
+      "subject": "DEMO", "courseNumber": "0200", "sequenceNumber": "01",
+      "courseReferenceNumber": "00125", "courseTitle": "Independent Project",
+      "creditHours": null, "creditHourLow": 1, "creditHourHigh": 3,
+      "seatsAvailable": null, "meetingsFaculty": []
+    }
+  ]
+}

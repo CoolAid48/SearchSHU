@@ -1,0 +1,47 @@
+name: searchshu
+
+x-runtime: &runtime
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 90s
+  security_opt:
+    - no-new-privileges:true
+  volumes:
+    - courses:/app/data
+  logging:
+    driver: local
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  web:
+    <<: *runtime
+    build:
+      context: .
+      target: web
+    ports:
+      - "${SEARCHSHU_BIND:-127.0.0.1}:${PORT:-3000}:3000"
+    environment:
+      API_LIMIT_PER_MINUTE: "${API_LIMIT_PER_MINUTE:-180}"
+      TRUST_PROXY: "${TRUST_PROXY:-false}"
+      STALE_SEAT_MINUTES: "${STALE_SEAT_MINUTES:-240}"
+  worker:
+    <<: *runtime
+    build:
+      context: .
+      target: worker
+    depends_on:
+      web:
+        condition: service_healthy
+    shm_size: 512mb
+    environment:
+      SEAT_REFRESH_MINUTES: "${SEAT_REFRESH_MINUTES:-120}"
+      STALE_SEAT_MINUTES: "${STALE_SEAT_MINUTES:-240}"
+    volumes:
+      - courses:/app/data
+      - backups:/app/backups
+
+volumes:
+  courses:
+  backups:
